@@ -1,8 +1,7 @@
 package packages;
-import java.io.Serializable;
 import java.util.Scanner;
 
-public abstract class Aircraft implements Serializable, Flyable, Maintainable, Rentable {
+public abstract class Aircraft implements Flyable, Maintainable, Rentable {
     protected String model;
     protected double range, capacity, price;
     protected int year;
@@ -23,18 +22,28 @@ public abstract class Aircraft implements Serializable, Flyable, Maintainable, R
 
     @Override
     public void performMaintenance() {
-        System.out.println("Технический осмотр " + model + " завершен.");
+        System.out.println("Технический осмотр аппарата " + model + " завершен.");
     }
 
     @Override
     public void rent(String customer) {
-        System.out.println(model + " успешно арендован : " + customer);
+        System.out.println(model + " успешно арендован клиентом: " + customer);
     }
 
     public void edit(Scanner sc) {
-        System.out.print("Новая дальность: "); this.range = Double.parseDouble(sc.nextLine());
-        System.out.print("Новая грузоподъемность: "); this.capacity = Double.parseDouble(sc.nextLine());
-        System.out.print("Новая цена: "); this.price = Double.parseDouble(sc.nextLine());
+        try {
+            System.out.print("Новая дальность: "); this.range = Double.parseDouble(sc.nextLine());
+            System.out.print("Новая грузоподъемность: "); this.capacity = Double.parseDouble(sc.nextLine());
+            System.out.print("Новая цена: "); this.price = Double.parseDouble(sc.nextLine());
+            System.out.println("Данные успешно обновлены!");
+        } catch (Exception e) {
+            System.out.println("Ошибка ввода данных. Редактирование отменено.");
+        }
+    }
+
+    public String table() {
+        return String.format("%s;%s;%s;%s;%s;%s",
+                getClass().getSimpleName(), model, range, capacity, year, price);
     }
 
     @Override
